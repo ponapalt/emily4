@@ -1,0 +1,57 @@
+# Converted from the svn:ignore properties of the SVN working copy.
+# Each entry is anchored to the directory where the property was set (svn:ignore is not recursive).
+
+# ghost root
+/*.dau
+/profile.txt
+/ngm.dat
+/updates.txt
+/*.nar
+/*.spx
+
+# balloon
+/balloon/*.db
+/balloon/updates2.dau
+/balloon/*.spx
+
+# ghost/master
+/ghost/master/profile
+/ghost/master/var
+/ghost/master/*.dau
+/ghost/master/aya5_variable.cfg
+/ghost/master/ssp_shiori_log.txt
+/ghost/master/aya5.map
+/ghost/master/aya5.pdb
+/ghost/master/aya5
+/ghost/master/yaya_variable.cfg
+/ghost/master/*.bak
+/ghost/master/*.spx
+/ghost/master/.old
+/ghost/master/img/Thumbs.db
+/ghost/master/img/*.spx
+/ghost/master/messagetxt/*.bak
+/ghost/master/mop/*.spx
+
+# shell (other people's shells installed beside the ghost's own)
+/shell/32
+/shell/moeless
+/shell/cafe2
+/shell/hammock_buddies
+/shell/kibby_fs
+/shell/algesic
+
+# shell/emily4
+/shell/emily4/profile
+/shell/emily4/var
+/shell/emily4/*.dau
+/shell/emily4/aya5_variable.cfg
+/shell/emily4/Thumbs.db
+/shell/emily4/*.spx
+/shell/emily4/menu/*.db
+/shell/emily4/menu/*.spx
+
+# shell/master
+/shell/master/Thumbs.db
+/shell/master/profile
+/shell/master/*.spx
+/shell/master/menu/*.spx

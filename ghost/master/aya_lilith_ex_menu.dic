@@ -1,0 +1,123 @@
+/*---------------------------------------------------------------------
+	簡易記法変換エンジン「あやりりす/EX」 メニュー系関数
+
+	これらの関数は、以前は yaya-dic の aya_lilith_ex.dic に含まれていたが、
+	上流で aya_lilith.dic (あやりりす本体) へ移動された。
+	Emily/4 は aya_lilith.dic を読み込まない (独自のトーク/マウス処理と衝突するため)
+	ため、必要な関数だけをここに切り出して保持する。
+
+	出典: YAYA-shiori/yaya-dic aya_lilith/aya_lilith.dic @ d33bae9
+	      (「メニュー系」節。内容は移動前の aya_lilith_ex.dic 版と等価)
+---------------------------------------------------------------------*/
+
+//エスケープ
+エスケープ
+{
+	_r = _argv[0]
+	if RE_SEARCH(_r,'["\[\]]') {
+		'"' + REPLACE(_r,'"','""') + '"'
+	}
+	else {
+		_r
+	}
+}
+
+HTMLエスケープ
+{
+	_r = _argv[0]
+	_r = REPLACE(_r,'&','&amp;')
+	_r = REPLACE(_r,'<','&lt;')
+	_r = REPLACE(_r,'>','&gt;')
+	_r = REPLACE(_r,'"','&quot;')
+	_r
+}
+
+//アイコン設定
+メニューアイコン設定
+{
+	if '標準' _in_ _argv[0] {
+		menu_icon_head = ''
+	}
+	else {
+		menu_icon_head = _argv[0]
+	}
+}
+
+メニューアイコン
+{
+	if STRLEN(menu_icon_head) {
+		"\_b[%(menu_icon_head),inline]"
+	}
+	else {
+		'\![*]'
+	}
+}
+
+//通常メニュー
+メニュー
+{
+	メニューアイコン + '\q['
+	--
+	エスケープ( SHIORI3FW.MakeJustText(_argv[0],46) )
+	--
+	_n = ARRAYSIZE(_argv)
+	_s = ''
+	for _i = 1 ; _i < _n ; _i++ {
+		_s += ',' + エスケープ(_argv[_i])
+	}
+	_s
+	--
+	']'
+}
+
+//半分メニュー
+半分メニュー開始
+{
+	half_menu_counter = 0
+}
+半分メニュー初期化
+{
+	half_menu_counter = 0
+}
+
+半分メニュー終了
+{
+	if 半分メニュー無効 {
+		''
+		return
+	}
+	if half_menu_counter != 0 {
+		'\n'
+	}
+}
+半分メニュー
+{
+	if 半分メニュー無効 {
+		メニュー(_argv) + '\n'
+		return
+	}
+
+	if (half_menu_counter % 2) == 0 {
+		if half_menu_counter != 0 {
+			'\n'
+		}
+	}
+	--
+	メニューアイコン + '\q['
+	--
+	エスケープ( SHIORI3FW.MakeJustText(_argv[0],21) )
+	--
+	_n = ARRAYSIZE(_argv)
+	_s = ''
+	for _i = 1 ; _i < _n ; _i++ {
+		_s += ',' + エスケープ(_argv[_i])
+	}
+	_s
+	--
+	']'
+	--
+	if (half_menu_counter % 2) == 0 {
+		'\_l[145]'
+	}
+	half_menu_counter++
+}

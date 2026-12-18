@@ -1,0 +1,18 @@
+//------------------------------------------------------------------------------
+//システム辞書
+//------------------------------------------------------------------------------
+// YAYA:システム辞書(yaya-dic)。必ず最初に指定すること。
+// 読み込む辞書と設定値は system/ 以下で指定する。
+//   system/_loading_order.txt            : yaya_base のみ読み込む(aya_lilith は下記 lilith_config.txt で指定)
+//   system/yaya_base/_loading_order_override.txt : compatible.dic を読み込まない指定
+//   system/yaya_base/config.dic          : 旧 yaya_config.txt に相当する設定値
+dicdir, system
+
+//------------------------------------------------------------------------------
+//実行ログ
+//実行ログをayame.logに記録します。開発時には記録しておいたほうが良いです。
+//------------------------------------------------------------------------------
+// log, ayame.log	
+ignoreiolog, ID: OnSecondChange //OnSecondChange無視
+ignoreiolog, ID: OnMouse        //OnMouse系無視
+

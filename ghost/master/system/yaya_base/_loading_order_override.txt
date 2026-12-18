@@ -1,0 +1,10 @@
+// Emily/4 用の読み込み指定。同じフォルダの _loading_order.txt より優先される。
+// yaya-dic には無いファイルなので、スキルの update-shiori.ps1 による更新で上書きされない。
+//
+// 再編前の ghost/master/system_config.txt での指定内容:
+//   dic, system/yaya_shiori3.dic      -> shiori3.dic
+//   dic, system/yaya_optional.dic     -> optional.dic
+//   //dic, system/yaya_compatible.dic -> compatible.dic は読み込まない(この指定を維持)
+dic, config.dic, UTF-8
+dic, shiori3.dic, UTF-8
+dicif, optional.dic, UTF-8
