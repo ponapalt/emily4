@@ -12,7 +12,7 @@
 - 元にしたテンプレートやゴースト: YAYA 標準テンプレート（`umeici` 系）からの派生。AYA5 時代からの継続で、`aya_*.dic` という旧来の命名を保っている
 - バルーン: `emily4`（同梱。`balloon/` 以下）
 - SHIORI: `yaya.dll`（SHIORI/3.0）
-- SSP 本体のサンプル／ナビゲーターゴーストであり、SSP のソースセット（`svn://svn.shillest.net/ghost/trunk/emily4`）で管理されている。SVN 作業コピーなので、git ではなく `svn` コマンドを使う
+- SSP 本体のサンプル／ナビゲーターゴースト。GitHub の `https://github.com/ponapalt/emily4` で git 管理している。もとは SSP のソースセットの SVN（`svn://svn.shillest.net/ghost/trunk/emily4`、移行したのは r589 の作業コピーの内容）で管理していた
 
 ## ライセンス
 
@@ -99,7 +99,6 @@
 - **文字コードは UTF-8 に統一済み。** かつて Shift_JIS だった `descript.txt` / `readme.txt` / `system_config.txt` / `lilith_config.txt` / `yaya_emerg.txt` / シェルの `descript.txt` / `install.txt` / `surfaces.txt` / `surfacetable.txt` も UTF-8 化してある。バルーンの `descript.txt` / `install.txt` も、`charset,UTF-8` の宣言にしてある（中身は ASCII だけ）。`charset,UTF-8` と `readme.charset,UTF-8` の宣言行に手を入れないこと。Shift_JIS のまま残しているのは `ghost/master/CharameL.txt` と `ghost/master/mop/0unit.txt` だけ
 - **改行コードは、リポジトリ（git）の中では LF。** `.gitattributes` の `* text=auto eol=lf` で正規化している（SVN 時代の作業コピーは CRLF だった）。`ghost/master/system/` は上流 yaya-dic の submodule なので触らない
 - **`ghost/master/system/` は上流（yaya-dic）の submodule。** 中のファイルは編集しない（編集すると submodule が dirty になり、clone した先に反映されない）。設定は `ghost/master/yaya_base_config.dic`、読み込む辞書は `system_config.txt` で調整する。更新はスキルの `update-shiori.ps1`（submodule を最新のコミットに進める）。進めたら、ゴーストのリポジトリで `ghost/master/system` の変更もコミットしないと、新しいバージョンが記録されない。clone した直後は `git submodule update --init` が要る（`git clone --recurse-submodules` でもよい）
-- **SVN 管理。** `git` ではなく `svn` を使う。コミットは作者が行うので、勝手にコミットしない
+- **git 管理（GitHub）。** バージョン管理は `git` を使う（SVN からは移行済み）。コミットと push は作者が頼んだときだけ行い、勝手にしない。clone 直後は submodule の取得（`git submodule update --init`）が要る
 - **配布物に影響する変更は `delete.txt` に反映する。** ネットワーク更新で配布しているため、ファイルを消したり改名したりしたら `delete.txt` に消えたファイルを書き足す
 - `ghost/master/yaya_variable.cfg` は保存された変数（実行時データ）。**Hidden 属性が付くと YAYA が保存に失敗して `E0057` になる**ので、属性を付けない
-- `WORK/` は開発用の素材・メモ置き場で、ゴーストの動作には関係しない
