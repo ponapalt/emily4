@@ -36,12 +36,7 @@
 /ghost/master/mop/*.spx
 
 # shell (other people's shells installed beside the ghost's own)
-/shell/32
-/shell/moeless
 /shell/cafe2
-/shell/hammock_buddies
-/shell/kibby_fs
-/shell/algesic
 
 # shell/emily4
 /shell/emily4/profile
