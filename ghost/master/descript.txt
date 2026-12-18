@@ -22,6 +22,7 @@ craftmanurl,http://ssp.shillest.net/
 craftman,[SSPBT/GL03B]Emily Development Team
 
 homeurl,https://ponadocs.shillest.net/emily4/
+metainfo,https://ponadocs.shillest.net/emily4/.ukagaka/
 
 sstp.allowunspecifiedsend,1
 

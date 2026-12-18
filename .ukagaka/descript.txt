@@ -1,0 +1,13 @@
+//meta info
+type,ghost
+name,Emily/Phase4.5
+uuid,91s5Z3ZzLdyZizn0oS2eoQ==
+sakura.name,Emily
+kero.name,Teddy
+kero1.name,Emilio
+has_terms,0
+craftman,[SSPBT/GL03B]Emily Development Team
+craftmanurl,http://ssp.shillest.net/
+homeurl,https://ponadocs.shillest.net/emily4/
+languages,Japanese
+tags,all-ages,original,female,male,non-human,comedy,fantasy,communicate
