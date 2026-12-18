@@ -64,8 +64,20 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "build-site.ps1 failed for shell/emily4 ($LASTEXITCODE)" }
           Move-Item build/shell-emily4 build/site/emily4-shell
 
-      # The same nar is also put on GitHub Releases (see the release job)
-      - name: keep the nar for the release
+      - name: build the nars of the shell and the balloon
+        # emily4.nar (the ghost, with the balloon bundled) is made by build-site.ps1. The shell (shell/emily4) and the
+        # balloon (balloon/) are also distributed alone, so their own nars are made here. build-nar.ps1 only takes the
+        # root of a ghost, so git archive writes the tracked files of each folder as a zip, with its install.txt at the top.
+        # They go next to emily4.nar and are published on Pages and on Releases like it.
+        shell: bash
+        run: |
+          git archive --format=zip -o build/site/emily4-shell.nar HEAD:shell/emily4
+          git archive --format=zip -o build/site/emily4-balloon.nar HEAD:balloon
+          # the plain index.html of build-site.ps1 only links emily4.nar
+          printf '<p><a href="emily4-shell.nar">emily4-shell.nar</a></p>\n<p><a href="emily4-balloon.nar">emily4-balloon.nar</a></p>\n' >> build/site/index.html
+
+      # The same nars are also put on GitHub Releases (see the release job)
+      - name: keep the nars for the release
         uses: actions/upload-artifact@v4
         with:
           name: nar
@@ -111,16 +123,34 @@ jobs:
           name: nar
           path: release
 
-      # Keep exactly one release (tag "latest") holding only the newest nar: delete the previous one together with its
-      # tag, then create it again. The asset keeps the same file name, so
+      # Keep exactly one release (tag "latest") holding only the newest nars: delete the previous one together with its
+      # tag, then create it again. The assets keep the same file names, so
       # https://github.com/<owner>/<repo>/releases/latest/download/<name>.nar never changes.
+      # The notes are in English and in Japanese.
       - name: replace the release
         run: |
+          SHORT="${TARGET_SHA::7}"
+          cat > release-notes.md <<EOF
+          Latest build from commit ${SHORT}.
+          最新のビルドです(コミット ${SHORT})。
+
+          | File | English | 日本語 |
+          |---|---|---|
+          | emily4.nar | The ghost Emily/Phase4.5 (the balloon is bundled) | ゴースト本体(バルーン同梱) |
+          | emily4-shell.nar | The shell "Phase4[旧]" alone (shell/emily4) | シェル「Phase4[旧]」単体(shell/emily4) |
+          | emily4-balloon.nar | The balloon "Balloon for Emily/P4" alone | バルーン「Balloon for Emily/P4」単体 |
+
+          Older files are removed on every deploy. The download URLs do not change.
+          古いファイルはデプロイのたびに削除されます。ダウンロード URL は変わりません。
+
+          Network updates are served from https://ponadocs.shillest.net/emily4/
+          ネットワーク更新は https://ponadocs.shillest.net/emily4/ から配信しています。
+          EOF
           if gh release view latest >/dev/null 2>&1; then
             gh release delete latest --cleanup-tag --yes
           fi
           gh release create latest release/*.nar \
             --target "$TARGET_SHA" \
-            --title "latest (${TARGET_SHA::7})" \
-            --notes "Latest nar, built from commit ${TARGET_SHA}. Older files are removed on every deploy." \
+            --title "latest (${SHORT})" \
+            --notes-file release-notes.md \
             --latest
