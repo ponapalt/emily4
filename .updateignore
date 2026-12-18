@@ -5,14 +5,5 @@ include:.narignore
 # delete.txt is needed by network updates
 !/delete.txt
 
-# Files for the repository only: network updates do not need them. (They stay in the nar. Also, build-site.ps1 fails on
-# Linux, where GitHub Actions runs it, when a file whose own name starts with "." is in the update files: its Get-Item
-# does not use -Force, and such files are hidden there.)
-/.editorconfig
-/.gitattributes
-/.gitignore
-/.narignore
-/.updateignore
-
 # The balloon has its own update files (balloon/descript.txt has its own homeurl); build-site.ps1 stops if they are in the list of the ghost
 /balloon/
