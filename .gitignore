@@ -1,6 +1,9 @@
 # Converted from the svn:ignore properties of the SVN working copy.
 # Each entry is anchored to the directory where the property was set (svn:ignore is not recursive).
 
+# output of scripts/build-nar.ps1 and scripts/build-site.ps1
+/build/
+
 # ghost root
 /*.dau
 /profile.txt

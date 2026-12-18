@@ -5,7 +5,7 @@ name,Phase4[旧]
 craftman,FA-X
 craftmanurl,http://fa-x.hp.infoseek.co.jp/
 
-homeurl,http://ssp.shillest.net/ghost/emily4-shell/
+homeurl,https://ponadocs.shillest.net/emily4/emily4-shell/
 
 //バルーン位置
 sakura.balloon.offsetx,10

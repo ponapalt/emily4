@@ -21,7 +21,7 @@ install.accept,Emily,エミリ,えみりぃ
 craftmanurl,http://ssp.shillest.net/
 craftman,[SSPBT/GL03B]Emily Development Team
 
-updateurl,http://ssp.shillest.net/ghost/emily4/
+homeurl,https://ponadocs.shillest.net/emily4/
 
 sstp.allowunspecifiedsend,1
 

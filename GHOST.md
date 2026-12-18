@@ -8,7 +8,7 @@
 - 名前（`ghost/master/descript.txt` の `name`）: `Emily/Phase4.5`（`id` も同じ。`title,Slapstick Beauty`）
 - キャラクター（`sakura.name` / `kero.name` / `char2.name`）: Emily / Teddy / Emilio
 - 作者: `[SSPBT/GL03B]Emily Development Team`（`craftmanurl,http://ssp.shillest.net/`）
-- 配布先・ネットワーク更新の URL: `http://ssp.shillest.net/ghost/emily4/`（`updateurl`）
+- 配布先・ネットワーク更新の URL（`homeurl`）: `https://ponadocs.shillest.net/emily4/`（GitHub Pages。ゴースト本体）、`https://ponadocs.shillest.net/emily4/emily4/`（バルーン。`balloon/descript.txt`）、`https://ponadocs.shillest.net/emily4/emily4-shell/`（`shell/emily4`。`shell/emily4/descript.txt`）。以前は `http://ssp.shillest.net/ghost/emily4/`（`emily4-balloon/`、`emily4-shell/`）。配布の仕組みは「独自のルール」の「配布」を見る
 - 元にしたテンプレートやゴースト: YAYA 標準テンプレート（`umeici` 系）からの派生。AYA5 時代からの継続で、`aya_*.dic` という旧来の命名を保っている
 - バルーン: `emily4`（同梱。`balloon/` 以下）
 - SHIORI: `yaya.dll`（SHIORI/3.0）
@@ -57,7 +57,7 @@
 | `aya_help.dic` | ヘルプ |
 | `aya_goods.dic` / `aya_music.dic` | 持ち物帳／音楽 |
 | `aya_battery.dic` / `aya_application.dic` | バッテリ残量／汎用アプリケーション連携 |
-| `aya_homeurl.dic` | `On_homeurl` |
+| `aya_homeurl.dic` | `On_homeurl`。ただし `yaya.txt` から読まれていないテンプレートの残り（実際に効いている `On_homeurl` は `aya_string.dic` と、緊急モードの `yaya_emerg_dic.txt`）。`homeurl` を変えるときは 3 つとも、`ghost/master/descript.txt` と合わせて直す |
 | `aya_lilith_ex_config.dic` | あやりりす EX の設定（ヘッダ文字、サーフェス変換） |
 | `aya_lilith_ex_menu.dic` | メニュー系関数（上流から切り出して自前保持） |
 
@@ -100,5 +100,6 @@
 - **改行コードは、リポジトリ（git）の中では LF。** `.gitattributes` の `* text=auto eol=lf` で正規化している（SVN 時代の作業コピーは CRLF だった）。`ghost/master/system/` は上流 yaya-dic の submodule なので触らない
 - **`ghost/master/system/` は上流（yaya-dic）の submodule。** 中のファイルは編集しない（編集すると submodule が dirty になり、clone した先に反映されない）。設定は `ghost/master/yaya_base_config.dic`、読み込む辞書は `system_config.txt` で調整する。更新はスキルの `update-shiori.ps1`（submodule を最新のコミットに進める）。進めたら、ゴーストのリポジトリで `ghost/master/system` の変更もコミットしないと、新しいバージョンが記録されない。clone した直後は `git submodule update --init` が要る（`git clone --recurse-submodules` でもよい）
 - **git 管理（GitHub）。** バージョン管理は `git` を使う（SVN からは移行済み）。コミットと push は作者が頼んだときだけ行い、勝手にしない。clone 直後は submodule の取得（`git submodule update --init`）が要る
+- **配布は GitHub Pages。** `main` / `master` への push で `auto check` が通ると、`auto deploy`（`.github/workflows/auto_deploy.yml`）が `build-site.ps1` でサイトを作って Pages に出す。ゴースト本体の nar と `updates2.dau`、バルーン（`install.txt` の `balloon.directory` のフォルダ `emily4/`）、`shell/emily4`（`emily4-shell/`。`build-site.ps1` が知らないので、ワークフローに専用の手順を足してある）のそれぞれが、別の `updates2.dau` を持つ。バルーンのフォルダ `/balloon/` はゴースト本体の更新ファイルに入れない（`.updateignore`）。載せるのは git が追跡しているファイルだけ。ローカルでは `scripts/build-site.ps1 -ListOnly` で一覧、`scripts/build-site.ps1` で `build/site/` に作って確かめられる
 - **配布物に影響する変更は `delete.txt` に反映する。** ネットワーク更新で配布しているため、ファイルを消したり改名したりしたら `delete.txt` に消えたファイルを書き足す
 - `ghost/master/yaya_variable.cfg` は保存された変数（実行時データ）。**Hidden 属性が付くと YAYA が保存に失敗して `E0057` になる**ので、属性を付けない

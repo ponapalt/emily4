@@ -5,7 +5,7 @@ name,Balloon for Emily/P4
 craftmanurl,http://ssp.shillest.net/
 craftman,[SSP-BT] Emily Development Team
 
-updateurl,http://ssp.shillest.net/ghost/emily4-balloon/
+homeurl,https://ponadocs.shillest.net/emily4/emily4/
 
 origin.x,20
 origin.y,40

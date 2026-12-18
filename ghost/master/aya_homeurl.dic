@@ -6,6 +6,6 @@
 //---- ネットワーク更新の基準位置となるURL ----------------------------------------------
 On_homeurl
 {
-	'http://ssp.shillest.net/ghost/emily4/'
+	'https://ponadocs.shillest.net/emily4/'
 }
 
