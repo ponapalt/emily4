@@ -32,7 +32,6 @@
 /ghost/master/.old
 /ghost/master/img/Thumbs.db
 /ghost/master/img/*.spx
-/ghost/master/messagetxt/*.bak
 /ghost/master/mop/*.spx
 
 # shell (other people's shells installed beside the ghost's own)
