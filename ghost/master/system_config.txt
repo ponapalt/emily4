@@ -2,11 +2,15 @@
 //システム辞書
 //------------------------------------------------------------------------------
 // YAYA:システム辞書(yaya-dic)。必ず最初に指定すること。
-// 読み込む辞書と設定値は system/ 以下で指定する。
-//   system/_loading_order.txt            : yaya_base のみ読み込む(aya_lilith は下記 lilith_config.txt で指定)
-//   system/yaya_base/_loading_order_override.txt : compatible.dic を読み込まない指定
-//   system/yaya_base/config.dic          : 旧 yaya_config.txt に相当する設定値
-dicdir, system
+// system/ は yaya-dic の submodule なので、中のファイルは書き換えない。
+// 上流の system/_loading_order.txt と yaya_base/_loading_order.txt に頼らず、読む辞書をここで 1 つずつ指定する。
+//   yaya_base_config.dic           : 設定値(system/yaya_base/config.dic の自前コピー。TALK_INTERVAL だけ上流と違う)
+//   system/yaya_base/shiori3.dic   : SHIORI/3.0 のフレームワーク
+//   system/yaya_base/optional.dic  : 追加の関数
+//   compatible.dic と lint.dic は読み込まない。aya_lilith は lilith_config.txt で指定する
+dic, yaya_base_config.dic
+dic, system/yaya_base/shiori3.dic, UTF-8
+dicif, system/yaya_base/optional.dic, UTF-8
 
 //------------------------------------------------------------------------------
 //実行ログ

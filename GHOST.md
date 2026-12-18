@@ -28,9 +28,9 @@
   - 例外: `ghost/master/CharameL.txt` と `ghost/master/mop/0unit.txt` は外部ツール向けのデータなので **Shift_JIS(CP932) のまま**。編集するときは `sjis_*` ツールを使う
 - 読み込む辞書（`ghost/master/yaya.txt`）: `include, system_config.txt` → `include, lilith_config.txt` → `dic, aya_*.dic` を 30 本ほど列挙。`dicdir` は使っておらず、**新しい辞書を足したら `yaya.txt` に `dic,` 行を追記する必要がある**
 - 緊急モード（`ghost/master/yaya_emerg.txt`）: `include, system_config.txt` と `dic, yaya_emerg_dic.txt` のみ。`yaya_emerg_dic.txt` には辞書エラーの原因になる記述を絶対に入れない
-- システム辞書: `ghost/master/system/`（yaya-dic の現行構成）。`system_config.txt` の `dicdir, system` 1 行で読み込む
-  - `system/yaya_base/_loading_order_override.txt` で読み込む辞書を指定している（`config.dic` / `shiori3.dic` / `optional.dic`。`compatible.dic` は**読み込まない**）。`_loading_order.txt` ではなく override 側に書くことで、スキルの `update-shiori.ps1` による更新に巻き込まれないようにしている
-  - 設定値は `system/yaya_base/config.dic`。`TALK_INTERVAL` を上流既定の 180 から **120** に変えてある（旧 `yaya_config.txt` からの引き継ぎ）。ここを変えると次回の yaya-dic 更新で `config.dic.yaya-dic-new` が出るので、そのときはマージする
+- システム辞書: `ghost/master/system/`（yaya-dic の現行構成。**git の submodule**。`.gitmodules` で `https://github.com/YAYA-shiori/yaya-dic.git` を指す）。`system_config.txt` が、使う辞書を 1 つずつ明示して読み込む（`dicdir, system` は使わない）
+  - 読み込む辞書は `system_config.txt` に書いてある: `yaya_base_config.dic`（設定値。下記）→ `system/yaya_base/shiori3.dic` → `system/yaya_base/optional.dic`。`compatible.dic` と `lint.dic` は**読み込まない**。submodule の中は書き換えられないので、上流の `_loading_order.txt` や `_loading_order_override.txt` には頼らない。上流が `yaya_base/` に辞書を足しても自動では読み込まれないので、使うなら `system_config.txt` に足す
+  - 設定値は `ghost/master/yaya_base_config.dic`。上流の `system/yaya_base/config.dic` の自前コピーで、`TALK_INTERVAL` だけを上流既定の 180 から **120** に変えてある（旧 `yaya_config.txt` からの引き継ぎ。メニューの「ふつうに話す（2分間隔）」と同じ値）。設定値を変えるときはこちらを編集する。yaya-dic を更新したら、`system/yaya_base/config.dic` に変更がないか（`git -C ghost/master/system diff <旧>..<新> -- yaya_base/config.dic`）を見て、あればこちらに反映する
 - あやりりす: **あやりりす本体（`system/aya_lilith/aya_lilith.dic`）は読み込まない**。独自のランダムトーク・マウス処理と衝突するため。あやりりす EX（簡易記法）だけを `lilith_config.txt` で読み込んでいる
   - `ghost/master/aya_lilith_ex_menu.dic` は、上流で `aya_lilith_ex.dic` から `aya_lilith.dic` へ移動したメニュー系関数（`メニュー` / `半分メニュー` / `メニューアイコン設定` など 9 個）を自前で持つための辞書。**削除しないこと**。`aya_anchor.dic` などが `メニュー()` を使っている
 
@@ -96,9 +96,9 @@
 
 ## 独自のルール
 
-- **文字コードは UTF-8 に統一済み。** かつて Shift_JIS だった `descript.txt` / `readme.txt` / `system_config.txt` / `lilith_config.txt` / `yaya_emerg.txt` / シェルの `descript.txt` / `install.txt` / `surfaces.txt` / `surfacetable.txt` も UTF-8 化してある。`charset,UTF-8` と `readme.charset,UTF-8` の宣言行に手を入れないこと。Shift_JIS のまま残しているのは `ghost/master/CharameL.txt` と `ghost/master/mop/0unit.txt` だけ
-- **改行コードは CRLF。** ただし `ghost/master/system/` 以下は上流 yaya-dic のファイルなので LF のまま触らない
-- **`ghost/master/system/` は上流（yaya-dic）のもの。** 直接編集しない。設定は `yaya_base/config.dic`、読み込む辞書は `yaya_base/_loading_order_override.txt` で調整する。更新はスキルの `update-shiori.ps1`
+- **文字コードは UTF-8 に統一済み。** かつて Shift_JIS だった `descript.txt` / `readme.txt` / `system_config.txt` / `lilith_config.txt` / `yaya_emerg.txt` / シェルの `descript.txt` / `install.txt` / `surfaces.txt` / `surfacetable.txt` も UTF-8 化してある。バルーンの `descript.txt` / `install.txt` も、`charset,UTF-8` の宣言にしてある（中身は ASCII だけ）。`charset,UTF-8` と `readme.charset,UTF-8` の宣言行に手を入れないこと。Shift_JIS のまま残しているのは `ghost/master/CharameL.txt` と `ghost/master/mop/0unit.txt` だけ
+- **改行コードは、リポジトリ（git）の中では LF。** `.gitattributes` の `* text=auto eol=lf` で正規化している（SVN 時代の作業コピーは CRLF だった）。`ghost/master/system/` は上流 yaya-dic の submodule なので触らない
+- **`ghost/master/system/` は上流（yaya-dic）の submodule。** 中のファイルは編集しない（編集すると submodule が dirty になり、clone した先に反映されない）。設定は `ghost/master/yaya_base_config.dic`、読み込む辞書は `system_config.txt` で調整する。更新はスキルの `update-shiori.ps1`（submodule を最新のコミットに進める）。進めたら、ゴーストのリポジトリで `ghost/master/system` の変更もコミットしないと、新しいバージョンが記録されない。clone した直後は `git submodule update --init` が要る（`git clone --recurse-submodules` でもよい）
 - **SVN 管理。** `git` ではなく `svn` を使う。コミットは作者が行うので、勝手にコミットしない
 - **配布物に影響する変更は `delete.txt` に反映する。** ネットワーク更新で配布しているため、ファイルを消したり改名したりしたら `delete.txt` に消えたファイルを書き足す
 - `ghost/master/yaya_variable.cfg` は保存された変数（実行時データ）。**Hidden 属性が付くと YAYA が保存に失敗して `E0057` になる**ので、属性を付けない
