@@ -7,3 +7,6 @@ include:.narignore
 
 # The balloon has its own update files (balloon/descript.txt has its own homeurl); build-site.ps1 stops if they are in the list of the ghost
 /balloon/
+
+# actions/upload-pages-artifact always leaves .github/ out of the Pages site, so listing it here would make network updates fail with 404. (It stays in the nar.)
+/.github/
