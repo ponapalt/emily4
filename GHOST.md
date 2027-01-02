@@ -68,8 +68,8 @@
 | スコープ | キャラクター | 人物像（一人称、口調、性格） | 使えるサーフェス |
 |---|---|---|---|
 | `\0`（`\h`） | Emily（エミリ／えみりぃ） | 一人称は「ボク」。人間でいう 0x10 才くらいの女の子で SSP のナビゲーター役。明るく元気だが抜けていて、ボケ担当。火の属性を持ち炎系の魔法を使う（たいてい暴発する）。サツマイモ好き、特に焼き芋 | 0 素 / 1 照れ / 2 驚き / 3 不安 / 4 はうー / 5 笑い / 6 目閉じ / 7 怒り / 8 苦笑 / 9 照れ怒り / 20 おでかけ人形 / 21 もじもじ / 24 魔法発動 / 27 疑問 / 28 冷笑 / 31 照れ目閉じ / 40 コゲコゲ / 50・51・53・55・56 料理 / 80・81 スカートめくり / 120 えへへ / 127 考え込み |
-| `\1`（`\u`） | Teddy（テディ） | 年齢不詳。「くまじゃない」火ネズミ。落ち着いた口調でツッコミ担当。おつまみの類いが好きな渋い好み | 10 素 / 11 呆れ / 12 驚き / 14 コゲコゲ / 17 怒 / 19 何かいやなことを… / 1100 TB |
-| `\p[2]` | Emilio（エミリオ） | Emily の弟。人間でいう 0x0A 才くらい。姉に振り回されて食傷気味で、ジト目でのツッコミが多い。見た目と性格の割にプリンが好き。`char2.seriko.defaultsurface,200` | 200 素 / 201 うー / 202 驚き / 203 不安 / 204 はうー / 205 笑い / 206 目閉じ / 207 怒 / 208 苦笑 / 209 ジト目 / 214 何やってんだか / 217 ぶーたれ顔 / 218 冷笑 / 221 もじもじ / 222 おねむ / 240 コゲコゲ |
+| `\1`（`\u`） | Teddy（テディ） | 一人称は「僕」。年齢不詳。「くまじゃない」火ネズミ。落ち着いた口調でツッコミ担当。おつまみの類いが好きな渋い好み | 10 素 / 11 呆れ / 12 驚き / 14 コゲコゲ / 17 怒 / 19 何かいやなことを… / 1100 TB |
+| `\p[2]` | Emilio（エミリオ） | 一人称は「僕」（姉に腹を立てたときなどは「俺」）。Emily を「ねえちゃん」と呼ぶ。Emily の弟。人間でいう 0x0A 才くらい。姉に振り回されて食傷気味で、ジト目でのツッコミが多い。見た目と性格の割にプリンが好き。`char2.seriko.defaultsurface,200` | 200 素 / 201 うー / 202 驚き / 203 不安 / 204 はうー / 205 笑い / 206 目閉じ / 207 怒 / 208 苦笑 / 209 ジト目 / 214 何やってんだか / 217 ぶーたれ顔 / 218 冷笑 / 221 もじもじ / 222 おねむ / 240 コゲコゲ |
 
 - その他のサーフェス: 500 謎ペット / 600 誰？ / 700 黒板
 - 当たり判定（`shell/master/surfaces.txt` の `collision`、全 238 定義）: `Head` `Face` `Ear1` `Ear2` `Mouth` `Bust` `Ponytail` `Tail` `Leg` `Skirt` `Ribbon` `Hand` `Wing` `Antenna` `Doll` `DollSign`、および初心者向け説明用の `newbies_article1`〜`5` / `newbies_close`
@@ -96,6 +96,7 @@
 
 ## 独自のルール
 
+- **`readme.txt` には、ゴーストの概要とキャラクターの口調（一人称、呼び方、話し方、台詞の例）を載せておく。** SSP の MCP の `get_readme` などを通して AI に読まれるため。この `GHOST.md` は配布物に入らないので、「キャラクターとサーフェス」「トークの書き方」で口調を変えたら `readme.txt` の「しゃべり方について」も合わせて直す
 - **文字コードは UTF-8 に統一済み。** かつて Shift_JIS だった `descript.txt` / `readme.txt` / `system_config.txt` / `lilith_config.txt` / `yaya_emerg.txt` / シェルの `descript.txt` / `install.txt` / `surfaces.txt` / `surfacetable.txt` も UTF-8 化してある。バルーンの `descript.txt` / `install.txt` も、`charset,UTF-8` の宣言にしてある（中身は ASCII だけ）。`charset,UTF-8` と `readme.charset,UTF-8` の宣言行に手を入れないこと。Shift_JIS のまま残しているのは `ghost/master/CharameL.txt` と `ghost/master/mop/0unit.txt` だけ
 - **改行コードは、リポジトリ（git）の中では LF。** `.gitattributes` の `* text=auto eol=lf` で正規化している（SVN 時代の作業コピーは CRLF だった）。`ghost/master/system/` は上流 yaya-dic の submodule なので触らない
 - **`ghost/master/system/` は上流（yaya-dic）の submodule。** 中のファイルは編集しない（編集すると submodule が dirty になり、clone した先に反映されない）。設定は `ghost/master/yaya_base_config.dic`、読み込む辞書は `system_config.txt` で調整する。更新はスキルの `update-shiori.ps1`（submodule を最新のコミットに進める）。進めたら、ゴーストのリポジトリで `ghost/master/system` の変更もコミットしないと、新しいバージョンが記録されない。clone した直後は `git submodule update --init` が要る（`git clone --recurse-submodules` でもよい）
